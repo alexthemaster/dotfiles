@@ -14,7 +14,6 @@ services:
       - /var/log/:/var/log
       - caddy_data:/data
       - caddy_config:/config
-    pull_policy: always
     restart: unless-stopped
 
   homepage:
@@ -28,7 +27,6 @@ services:
     volumes:
       - /home/alex/dotfiles/files/docker/home-server/homepage:/app/config
       - /mnt/HDD/:/HDD
-    pull_policy: always
     restart: unless-stopped
     depends_on:
       - dockerproxy
@@ -44,7 +42,6 @@ services:
       - POST=0 # Disallow any POST operations (effectively read-only)
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro # Mounted as read-only
-    pull_policy: always
     restart: unless-stopped
 
   dockhand:
@@ -62,7 +59,6 @@ services:
       - /mnt/HDD/DockerData/filebrowser:/home/filebrowser/data
       - /mnt/HDD/DockerData/filebrowser/database.db:/database.db
       - /:/srv
-    pull_policy: always
     restart: unless-stopped
 
   beszel:
@@ -70,7 +66,6 @@ services:
     container_name: beszel
     volumes:
       - beszel:/beszel_data
-    pull_policy: always
     restart: unless-stopped
 
   vaultwarden:
@@ -81,7 +76,6 @@ services:
       - DOMAIN=https://vault.int.kvcs.dev
     volumes:
       - /mnt/HDD/DockerData/VaultWarden:/data/
-    pull_policy: always
     restart: unless-stopped
 
   syncthing:
@@ -96,7 +90,6 @@ services:
       - /mnt/HDD/Photos:/photos
       - /mnt/HDD/Obsidian:/obsidian
     network_mode: host
-    pull_policy: always
     restart: unless-stopped
 
   adguardhome:
@@ -106,7 +99,6 @@ services:
     volumes:
       - /mnt/HDD/DockerData/adguard/work:/opt/adguardhome/work
       - /mnt/HDD/DockerData/adguard/conf:/opt/adguardhome/conf
-    pull_policy: always
     restart: unless-stopped
 
   scrutiny:
@@ -122,13 +114,11 @@ services:
     devices:
       - /dev/sda:/dev/sda
       - /dev/nvme0:/dev/nvme0
-    pull_policy: always
     restart: unless-stopped
 
   speedtest:
     image: openspeedtest/latest
     container_name: speedtest
-    pull_policy: always
     restart: unless-stopped
 
   whatsupdocker:
@@ -150,7 +140,6 @@ services:
       - FILE_LISTING=false
     volumes:
       - /mnt/HDD/DockerData/sharex-server:/server/uploads
-    pull_policy: always
     restart: unless-stopped
 
   backrest:

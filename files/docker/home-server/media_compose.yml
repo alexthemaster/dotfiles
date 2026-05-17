@@ -9,13 +9,13 @@ services:
     devices:
       - /dev/dri/renderD128:/dev/dri/renderD128
     ports:
+      - 8096:8096
       - 7359:7359/udp
     volumes:
       - /mnt/HDD/DockerData/jellyfin:/config
       - jellyfin:/cache
       - /mnt/HDD/Sorted/TV Shows/:/tv
       - /mnt/HDD/Sorted/Movies:/movies
-    pull_policy: always
     restart: "unless-stopped"
 
   qbittorrent:
@@ -32,7 +32,6 @@ services:
     ports:
       - 6881:6881
       - 6881:6881/udp
-    pull_policy: always
     restart: unless-stopped
 
   prowlarr:
@@ -43,7 +42,6 @@ services:
       - PGID=1000
     volumes:
       - prowlarr:/config
-    pull_policy: always
     restart: unless-stopped
 
   sonarr:
@@ -55,7 +53,6 @@ services:
     volumes:
       - sonarr:/config
       - /mnt/HDD:/hdd
-    pull_policy: always
     restart: unless-stopped
     depends_on:
       - qbittorrent
@@ -70,7 +67,6 @@ services:
     volumes:
       - radarr:/config
       - /mnt/HDD:/hdd
-    pull_policy: always
     restart: unless-stopped
     depends_on:
       - qbittorrent
@@ -85,7 +81,6 @@ services:
     volumes:
       - bazarr:/config
       - /mnt/HDD:/hdd
-    pull_policy: always
     restart: unless-stopped
     depends_on:
       - radarr
@@ -97,7 +92,6 @@ services:
     volumes:
       - navidrome:/data
       - "/mnt/HDD/Music:/music:ro"
-    pull_policy: always
     restart: unless-stopped
 
   audiobookshelf:
@@ -107,7 +101,6 @@ services:
       - /mnt/HDD/Audiobooks:/audiobooks
       - audiobookshelf:/config
       - audiobookshelf_meta:/metadata
-    pull_policy: always
     restart: unless-stopped
 
   pigallery2:
@@ -125,7 +118,6 @@ services:
       - pigallery2:/app/data/db
       - /mnt/HDD/Photos:/app/data/images:ro
       - /mnt/HDD/DockerData/pigallery2/tmp:/app/data/tmp
-    pull_policy: always
     restart: always
 
 volumes:
