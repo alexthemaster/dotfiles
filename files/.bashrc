@@ -34,6 +34,10 @@ export NVM_DIR="$HOME/.nvm"
 [[ $PS1 && -f /usr/share/bash-completion/bash_completion ]] && \
     . /usr/share/bash-completion/bash_completion
 
+# Additional bash stuff
+shopt -s autocd
+shopt -s checkwinsize
+
 # Created by `pipx` on 2024-09-01 20:42:19
 export PATH="$PATH:/home/alex/.local/bin"
 
