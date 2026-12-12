@@ -34,6 +34,13 @@ services:
       - 6881:6881/udp
     restart: unless-stopped
 
+  qui:
+    image: ghcr.io/autobrr/qui:latest
+    container_name: qui
+    restart: unless-stopped
+    volumes:
+      - qui:/config
+
   prowlarr:
     image: linuxserver/prowlarr:latest
     container_name: prowlarr
@@ -122,6 +129,7 @@ services:
 
 volumes:
   qbittorrent:
+  qui:
   sonarr:
   radarr:
   bazarr:

@@ -145,6 +145,18 @@ torrents.int.kvcs.dev qb.int.kvcs.dev {
 	reverse_proxy qbittorrent:8080
 }
 
+qui.int.kvcs.dev {
+	import logging qui
+	import internal_auth
+	reverse_proxy qui:7476
+}
+
+ps4.int.kvcs.dev {
+	import logging ps4
+	import internal_auth
+	reverse_proxy 192.168.1.130:19310
+}
+
 
 # Public 
 

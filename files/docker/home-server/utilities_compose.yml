@@ -168,11 +168,26 @@ services:
     volumes:
       - '/mnt/HDD/DockerData/authelia:/config'
 
+  ps4upload:
+    image: ghcr.io/phantomptr/ps4upload-engine-webui:latest
+    container_name: ps4upload
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PS4UPLOAD_ALLOW_IP: "172.18.0.0/24"
+      PS4UPLOAD_ALLOW_HOST: "*.kvcs.dev"
+    user: "1000:1000"
+
+    volumes:
+      - ps4upload-data:/data
+      - /mnt/HDD/Other:/pkgs:ro
+
 volumes:
   portainer:
   caddy_data:
   caddy_config:
   beszel:
+  ps4upload-data:
 
 networks:
   default:
